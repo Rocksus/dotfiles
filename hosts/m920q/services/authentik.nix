@@ -14,6 +14,8 @@ in {
       settings = {
         disable_startup_analytics = true;
         avatars = "initials";
+        # One-time: allow migrating the DB from 2026.2.x straight to 2026.8.x.
+        migrations.dangerously_allow_multiple_major_version_upgrades = true;
       };
     };
   };
