@@ -3,10 +3,12 @@
   pkgs,
   ...
 }: {
-  programs.go = rec {
+  programs.go = {
     enable = true;
-    goPath = ".go";
-    goBin = "${goPath}/bin";
+    env = {
+      GOPATH = "${config.home.homeDirectory}/.go";
+      GOBIN = "${config.home.homeDirectory}/.go/bin";
+    };
   };
 
   home = {
@@ -18,6 +20,6 @@
       revive
     ];
 
-    sessionPath = ["${config.home.homeDirectory}/${config.programs.go.goBin}"];
+    sessionPath = [ "${config.home.homeDirectory}/.go/bin" ];
   };
 }
