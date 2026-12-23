@@ -4,6 +4,7 @@
         ./configuration.nix
         ./secrets.nix
         ./services
+        ./sudo.nix
     ];
 
     utils = {
